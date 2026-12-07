@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07070b;
+  --color-ink-2: #0b0b12;
+  --color-panel: #0f0f18;
+  --color-panel-2: #0d0d15;
+  --color-raised: #14141f;
+  --color-field: #13131c;
+  --color-paper: #eeeef4;
+  --color-mist: #b7b8c6;
+  --color-dim: #9fa0b2;
+  --color-faint: #8a8ba0;
+  --color-coral: #ff5a36;
+  --color-coral-soft: #ff8a6b;
+  --color-coral-deep: #c2361a;
+  --color-violet: #8b7cff;
+  --color-venue: #e9e9f0;
+  --color-slate: #43444f;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-hint: hint 3s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes hint {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Wide poster headline face */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Serif italic accent words */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  font-size: 1.08em;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
