@@ -45,29 +45,33 @@ body {
   color: var(--color-paper);
 }
 
-/* Wide poster headline face */
-.display {
-  font-family: var(--font-display);
-  font-stretch: 118%;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
+/* Base styles for the type classes. In the components layer so Tailwind
+   utilities on the same element (text-*, font-*) can override them. */
+@layer components {
+  /* Wide poster headline face */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
 
-/* Serif italic accent words */
-.accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: 100%;
-  letter-spacing: 0;
-  font-size: 1.08em;
-}
+  /* Serif italic accent words */
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    font-size: 1.08em;
+  }
 
-.eyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
 }
 
 :focus-visible {

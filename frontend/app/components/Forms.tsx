@@ -38,7 +38,7 @@ export function BookingForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid min-w-0 flex-[1_1_560px] grid-cols-1 gap-5 rounded-[28px] bg-ink p-8 text-paper sm:grid-cols-2 sm:p-11">
+    <form onSubmit={onSubmit} className="grid min-w-0 flex-[1_1_560px] grid-cols-1 gap-5 rounded-[22px] bg-ink p-5 text-paper sm:grid-cols-2 sm:p-11 md:rounded-[28px]">
       <label className={label}>
         Name
         <input name="name" type="text" required autoComplete="name" className={field} />

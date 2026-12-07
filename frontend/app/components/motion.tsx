@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 
 const ease = [0.2, 0.7, 0.1, 1] as const;
@@ -60,19 +60,4 @@ export function CountUp({ to }: { to: number }) {
   }, [inView, reduce, to]);
 
   return <span ref={ref}>0</span>;
-}
-
-/** Fixed header that frosts over the page once you start scrolling. */
-export function SiteHeader({ children }: { children: ReactNode }) {
-  const { scrollY } = useScroll();
-  const backgroundColor = useTransform(scrollY, [0, 140], ["rgba(7,7,11,0)", "rgba(7,7,11,0.8)"]);
-  const borderColor = useTransform(scrollY, [0, 140], ["rgba(139,124,255,0)", "rgba(139,124,255,0.18)"]);
-  return (
-    <motion.header
-      style={{ backgroundColor, borderColor }}
-      className="fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md"
-    >
-      {children}
-    </motion.header>
-  );
 }

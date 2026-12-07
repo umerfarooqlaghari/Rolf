@@ -1,10 +1,11 @@
 import GenrePicker from "./components/GenrePicker";
 import ParticleHero from "./components/ParticleHero";
 import { BookingForm, NotifyForm } from "./components/Forms";
-import { CountUp, Reveal, Rise, SiteHeader } from "./components/motion";
+import { CountUp, Reveal, Rise } from "./components/motion";
+import SiteNav from "./components/SiteNav";
 import { archive, contact, featuredVideo, genres, production, venues, videos } from "./content";
 
-const wrap = "mx-auto w-full max-w-[1320px] px-6 sm:px-8";
+const wrap = "mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const h2 = "display text-[clamp(34px,4vw,56px)] leading-[1.04]";
 
 function Play({ size = 14 }: { size?: number }) {
@@ -20,56 +21,33 @@ const marqueeWords = [...genres.map((g) => g.name), "Top 40"];
 export default function Home() {
   return (
     <main className="overflow-x-clip bg-ink text-paper">
-      {/* NAV */}
-      <SiteHeader>
-        <div className={`${wrap} flex flex-wrap items-center justify-between gap-5 py-5`}>
-          <a href="#top" className="flex items-baseline gap-2.5 text-paper no-underline">
-            <span className="display text-[22px] font-black tracking-[0.02em] [font-stretch:125%]">PLATINUM</span>
-            <span className="accent text-[26px] text-coral">Asone</span>
-          </a>
-          <nav aria-label="Main" className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[13px] font-semibold uppercase tracking-[0.16em]">
-            {[
-              ["#sound", "Sound"],
-              ["#venues", "Venues"],
-              ["#watch", "Watch"],
-              ["#story", "Story"],
-            ].map(([href, text]) => (
-              <a key={href} href={href} className="hidden text-mist transition-colors hover:text-paper sm:inline">
-                {text}
-              </a>
-            ))}
-            <a href="#book" className="rounded-full bg-coral px-[22px] py-3.5 text-ink transition-colors hover:bg-coral-soft">
-              Check a date
-            </a>
-          </nav>
-        </div>
-      </SiteHeader>
+      <SiteNav />
 
       {/* HERO */}
       <ParticleHero word="As One" density={2}>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-14 sm:px-8">
-          <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-10">
-            <div className="max-w-[760px] flex-[1_1_560px]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-8 md:pb-16">
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-8">
+            <div className="max-w-[720px]">
               <Rise>
-                <p className="eyebrow mb-[18px] text-coral">Keys · Vocals · Fontana, California</p>
+                <p className="eyebrow mb-4 text-[11px] text-coral sm:text-[13px]">Keys · Vocals · Fontana, CA</p>
               </Rise>
               <Rise delay={0.15}>
-                <h1 className="display text-[clamp(42px,5.6vw,80px)] leading-none tracking-[-0.035em]">
+                <h1 className="display text-[clamp(40px,5.6vw,80px)] leading-none tracking-[-0.035em]">
                   A full band.
                   <br />
                   <em className="accent text-coral">As one.</em>
                 </h1>
               </Rise>
               <Rise delay={0.3}>
-                <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-mist">
-                  One keyboard virtuoso and soul vocalist — soul, R&amp;B, funk, disco, reggae, rock and smooth jazz, played live through his own
-                  concert PA. Booked for wineries, restaurants, hotels, casinos and corporate stages.
+                <p className="mt-5 max-w-[520px] text-base leading-relaxed text-mist md:mt-6 md:text-lg">
+                  Keyboard virtuoso and soul vocalist. Seven genres, one voice and his own concert PA — for wineries, restaurants, hotels, casinos
+                  and corporate stages.
                 </p>
               </Rise>
-              <Rise delay={0.45} className="pointer-events-auto mt-8 flex flex-wrap gap-3.5">
+              <Rise delay={0.45} className="pointer-events-auto mt-7 flex flex-wrap gap-3 md:mt-8">
                 <a
                   href="#book"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-coral px-[30px] py-[18px] text-[15px] font-bold text-ink transition-colors hover:bg-coral-soft"
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-coral px-6 text-[15px] font-bold text-ink transition-colors hover:bg-coral-soft md:min-h-14 md:px-[30px]"
                 >
                   Check availability
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
@@ -78,35 +56,43 @@ export default function Home() {
                 </a>
                 <a
                   href="#watch"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-paper/30 px-[30px] py-[18px] text-[15px] font-semibold text-paper transition-colors hover:border-paper"
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-paper/30 px-6 text-[15px] font-semibold text-paper transition-colors hover:border-paper md:min-h-14 md:px-[30px]"
                 >
-                  <Play /> Watch him play
+                  <Play /> Watch
                 </a>
               </Rise>
             </div>
-            <Rise delay={0.6} className="grid flex-[0_1_380px] grid-cols-2 gap-px border border-violet/25 bg-violet/25">
-              {[
-                { value: <CountUp to={20} />, label: "Countries played" },
-                { value: <CountUp to={7} />, label: "Genres, one set" },
-                { value: <><CountUp to={45} /><span className="text-xl">min</span></>, label: "Polished sets" },
-                { value: "0", label: "Gear for you to rent" },
-              ].map((s) => (
-                <div key={s.label} className="bg-ink px-6 py-[22px]">
-                  <div className="display text-[44px] leading-none">{s.value}</div>
-                  <div className="mt-2 text-xs uppercase tracking-[0.14em] text-dim">{s.label}</div>
-                </div>
-              ))}
-            </Rise>
+            <p className="hidden animate-hint pb-2 text-[11px] uppercase tracking-[0.24em] text-faint motion-reduce:animate-none md:block">
+              Move to scatter · click to burst
+            </p>
           </div>
-          <p className="mx-auto mt-7 max-w-[1320px] animate-hint text-[11px] uppercase tracking-[0.24em] text-faint motion-reduce:animate-none">
-            Move to scatter · click to burst
-          </p>
         </div>
       </ParticleHero>
 
+      {/* STATS */}
+      <div className="border-t border-violet/20">
+        <div className="mx-auto grid max-w-[1320px] grid-cols-2 md:grid-cols-4">
+          {[
+            { value: <CountUp to={20} />, label: "Countries played" },
+            { value: <CountUp to={7} />, label: "Genres, one set" },
+            { value: <><CountUp to={45} /><span className="text-base md:text-xl">min</span></>, label: "Polished sets" },
+            { value: "0", label: "Gear to rent" },
+          ].map((s, i) => (
+            <Reveal
+              key={s.label}
+              delay={i * 0.08}
+              className={`px-5 py-7 sm:px-8 md:py-9 ${i % 2 === 0 ? "border-r" : "md:border-r"} ${i < 2 ? "border-b md:border-b-0" : ""} border-violet/20 last:border-r-0`}
+            >
+              <div className="display text-[34px] leading-none md:text-[44px]">{s.value}</div>
+              <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-dim md:text-xs">{s.label}</div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
       {/* MARQUEE */}
-      <div aria-hidden="true" className="overflow-hidden border-y border-coral/20 bg-ink-2 py-[22px]">
-        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap font-serif text-[30px] italic text-[#5e5f74] motion-reduce:animate-none">
+      <div aria-hidden="true" className="overflow-hidden border-y border-coral/20 bg-ink-2 py-4 md:py-[22px]">
+        <div className="flex w-max animate-marquee gap-8 whitespace-nowrap font-serif text-[22px] md:gap-12 md:text-[30px] italic text-[#5e5f74] motion-reduce:animate-none">
           {[0, 1].flatMap((n) =>
             marqueeWords.flatMap((w) => [
               <span key={`${n}-${w}`}>{w}</span>,
@@ -119,7 +105,7 @@ export default function Home() {
       </div>
 
       {/* SOUND */}
-      <section id="sound" className={`${wrap} scroll-mt-24 pb-[110px] pt-[130px]`}>
+      <section id="sound" className={`${wrap} scroll-mt-24 py-20 md:pb-[110px] md:pt-[130px]`}>
         <GenrePicker
           intro={
             <Reveal>
@@ -129,7 +115,7 @@ export default function Home() {
                 <br />
                 He already knows it.
               </h2>
-              <p className="mb-9 mt-6 max-w-[460px] text-[17px] leading-[1.7] text-mist">
+              <p className="mb-9 mt-6 max-w-[460px] text-base leading-[1.7] md:text-[17px] text-mist">
                 Most acts play one lane. This one reads the room and moves between seven — with the soul and dynamic range a straight-ahead cover
                 band can’t reach.
               </p>
@@ -140,9 +126,9 @@ export default function Home() {
 
       {/* VENUES */}
       <section id="venues" className="scroll-mt-16 bg-venue text-[#0d0d14]">
-        <div className={`${wrap} py-[120px]`}>
-          <Reveal className="mb-16 flex flex-wrap items-end justify-between gap-8">
-            <div className="flex-[1_1_520px]">
+        <div className={`${wrap} py-20 md:py-[120px]`}>
+          <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-16 md:gap-8">
+            <div className="min-w-0 flex-[1_1_520px]">
               <p className="eyebrow mb-4 text-coral-deep">02 — Where he plays</p>
               <h2 className={h2}>
                 Built for rooms with
@@ -150,18 +136,18 @@ export default function Home() {
                 <em className="accent">a reputation to keep.</em>
               </h2>
             </div>
-            <p className="flex-[0_1_400px] text-[17px] leading-[1.7] text-slate">
+            <p className="flex-[0_1_400px] text-base leading-[1.7] md:text-[17px] text-slate">
               Venues that already hire live music, have a sophisticated crowd and want a performer who arrives, delivers and leaves the stage spotless.
             </p>
           </Reveal>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[18px]">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-x-[18px] gap-y-2 md:gap-y-[18px]">
             {venues.map((v, i) => (
               <Reveal key={v.name} delay={(i % 4) * 0.08} className="flex flex-col gap-3 border-t-2 border-[#0d0d14] px-1 pb-[30px] pt-[26px]">
                 <div className="flex items-baseline justify-between">
                   <span className="accent text-xl text-coral-deep">{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#5d5e6b]">{v.sets}</span>
                 </div>
-                <h3 className="display text-[26px] leading-[1.15]">{v.name}</h3>
+                <h3 className="display text-[22px] leading-[1.15] md:text-[26px]">{v.name}</h3>
                 <p className="text-base leading-relaxed text-slate">{v.line}</p>
               </Reveal>
             ))}
@@ -170,9 +156,9 @@ export default function Home() {
       </section>
 
       {/* WATCH */}
-      <section id="watch" className={`${wrap} scroll-mt-16 pb-[110px] pt-[130px]`}>
-        <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-8">
-          <div className="flex-[1_1_520px]">
+      <section id="watch" className={`${wrap} scroll-mt-16 py-20 md:pb-[110px] md:pt-[130px]`}>
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14 md:gap-8">
+          <div className="min-w-0 flex-[1_1_520px]">
             <p className="eyebrow mb-4 text-coral">03 — Proof, on stage</p>
             <h2 className={h2}>
               From Tokyo’s clubs
@@ -180,7 +166,7 @@ export default function Home() {
               to <em className="accent text-coral">Inland Empire</em> stages.
             </h2>
           </div>
-          <p className="flex-[0_1_380px] text-[17px] leading-[1.7] text-mist">Real performances, real rooms. Tap any card to watch on YouTube.</p>
+          <p className="flex-[0_1_380px] text-base leading-[1.7] md:text-[17px] text-mist">Real performances, real rooms. Tap any card to watch on YouTube.</p>
         </Reveal>
 
         <Reveal>
@@ -188,30 +174,31 @@ export default function Home() {
             href={featuredVideo.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative mb-[18px] flex min-h-[360px] flex-wrap items-end justify-between gap-6 overflow-hidden rounded-[28px] border border-coral/30 bg-panel p-8 text-paper transition duration-500 hover:-translate-y-1.5 hover:border-coral hover:bg-raised sm:p-11"
+            className="group relative mb-[18px] flex min-h-[260px] flex-wrap items-end justify-between gap-6 overflow-hidden rounded-[22px] border border-coral/30 bg-panel p-6 md:min-h-[360px] md:rounded-[28px] text-paper transition duration-500 hover:-translate-y-1.5 hover:border-coral hover:bg-raised sm:p-11"
           >
-            <span aria-hidden="true" className="display absolute right-10 top-2.5 text-[200px] leading-none text-coral/[0.07]">
+            <span aria-hidden="true" className="display absolute right-4 top-2.5 text-[110px] md:right-10 md:text-[200px] leading-none text-coral/[0.07]">
               東京
             </span>
             <span className="flex flex-col gap-2.5">
               <span className="text-xs font-bold uppercase tracking-[0.24em] text-coral">Featured · {featuredVideo.place}</span>
-              <span className="accent text-[clamp(48px,6vw,84px)] leading-none">{featuredVideo.title}</span>
+              <span className="accent text-[clamp(44px,6vw,84px)] leading-none">{featuredVideo.title}</span>
             </span>
-            <span className="flex size-[88px] items-center justify-center rounded-full bg-coral text-ink transition-transform duration-500 group-hover:scale-110">
+            <span className="flex size-16 items-center md:size-[88px] justify-center rounded-full bg-coral text-ink transition-transform duration-500 group-hover:scale-110">
               <Play size={28} />
               <span className="sr-only">Play video</span>
             </span>
           </a>
         </Reveal>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] gap-[18px]">
+        <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-faint md:hidden">Swipe for more →</p>
+        <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:gap-[18px] md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
           {videos.map((v, i) => (
-            <Reveal key={v.url} delay={(i % 4) * 0.07}>
+            <Reveal key={v.url} delay={(i % 4) * 0.07} className="w-[76%] shrink-0 snap-start md:w-auto">
               <a
                 href={v.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[230px] flex-col justify-between gap-10 rounded-[22px] border border-paper/10 bg-panel-2 p-7 text-paper transition duration-500 hover:-translate-y-1.5 hover:border-coral hover:bg-raised"
+                className="group flex h-full min-h-[170px] flex-col justify-between gap-8 rounded-[20px] border border-paper/10 bg-panel-2 p-6 text-paper transition duration-500 hover:-translate-y-1.5 hover:border-coral hover:bg-raised md:min-h-[230px] md:p-7"
               >
                 <span className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-[0.2em] text-dim">{v.place}</span>
@@ -219,7 +206,7 @@ export default function Home() {
                     <Play />
                   </span>
                 </span>
-                <span className="display text-[26px] leading-[1.15]">{v.title}</span>
+                <span className="display text-[22px] leading-[1.15] md:text-[26px]">{v.title}</span>
               </a>
             </Reveal>
           ))}
@@ -239,18 +226,18 @@ export default function Home() {
 
       {/* STORY + PRODUCTION */}
       <section id="story" className="scroll-mt-16 border-t border-coral/20 bg-ink-2">
-        <div className={`${wrap} flex flex-wrap gap-[72px] py-[120px]`}>
-          <Reveal className="min-w-0 flex-[1_1_520px]">
+        <div className={`${wrap} flex flex-wrap gap-12 py-20 md:gap-[72px] md:py-[120px]`}>
+          <Reveal className="min-w-0 min-w-0 flex-[1_1_520px]">
             <p className="eyebrow mb-4 text-coral">04 — The story</p>
             <h2 className="display text-[clamp(34px,4vw,52px)] leading-[1.08]">
               Twenty countries taught him how to <em className="accent text-coral">read a room.</em>
             </h2>
-            <p className="mt-7 text-lg leading-[1.75] text-mist">
+            <p className="mt-7 text-base leading-[1.75] text-mist md:text-lg">
               He has toured twenty countries as a working musician — flown in, hosted and paid to play, from Motown clubs in Nagoya to stages across
               Tokyo and Southern California. After years with full bands, he went solo for one reason: the music needed more soul and more dynamic
               range than a room full of players could give it.
             </p>
-            <p className="mt-[18px] text-lg leading-[1.75] text-mist">
+            <p className="mt-[18px] text-base leading-[1.75] text-mist md:text-lg">
               Today he brings the whole band in two keyboards and one voice — and he is writing the originals that audiences keep asking for.
             </p>
           </Reveal>
@@ -270,7 +257,7 @@ export default function Home() {
       </section>
 
       {/* ORIGINALS */}
-      <section className={`${wrap} py-[130px] text-center`}>
+      <section className={`${wrap} py-20 text-center md:py-[130px]`}>
         <Reveal>
           <p className="eyebrow mb-[22px] text-coral">05 — What’s next</p>
           <p className="accent mx-auto max-w-[980px] text-[clamp(34px,4.6vw,66px)] leading-[1.12]">“Do you have your own music?”</p>
@@ -283,7 +270,7 @@ export default function Home() {
 
       {/* BOOK */}
       <section id="book" className="scroll-mt-16 bg-coral text-[#141117]">
-        <div className={`${wrap} flex flex-wrap gap-16 py-[120px]`}>
+        <div className={`${wrap} flex flex-wrap gap-10 py-20 md:gap-16 md:py-[120px]`}>
           <Reveal className="min-w-0 flex-[1_1_400px]">
             <p className="eyebrow mb-4 text-[#3a0d02]">06 — Booking</p>
             <h2 className="display text-[clamp(40px,4.8vw,66px)] leading-[1.02]">
@@ -311,14 +298,14 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className={`${wrap} flex flex-wrap items-center justify-between gap-6 pb-16 pt-14 text-sm text-dim`}>
+      <footer className={`${wrap} flex flex-col gap-3 pb-12 pt-12 text-sm text-dim md:flex-row md:items-center md:justify-between md:gap-6 md:pb-16 md:pt-14`}>
         <span>
           <span className="display text-xl text-paper">
             PLATINUM <em className="accent text-coral">Asone</em>
           </span>{" "}
           · {contact.city}
         </span>
-        <span>{genres.map((g) => g.name).join(" · ")}</span>
+        <span className="hidden lg:inline">{genres.map((g) => g.name).join(" · ")}</span>
         <span>© 2026 Platinum Asone</span>
       </footer>
     </main>

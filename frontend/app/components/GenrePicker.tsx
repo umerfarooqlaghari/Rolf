@@ -11,7 +11,7 @@ export default function GenrePicker({ intro }: { intro: ReactNode }) {
   const g = genres[index];
 
   return (
-    <div className="flex flex-wrap items-start gap-16">
+    <div className="flex flex-wrap items-start gap-10 md:gap-16">
       <div className="min-w-0 flex-[1_1_420px]">
         {intro}
         <div role="group" aria-label="Choose a genre" className="flex flex-wrap gap-2.5">
@@ -23,7 +23,7 @@ export default function GenrePicker({ intro }: { intro: ReactNode }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setIndex(i)}
-                className={`relative min-h-[46px] cursor-pointer rounded-full border px-[22px] text-[15px] transition-colors duration-300 ${
+                className={`relative min-h-11 cursor-pointer rounded-full border px-4 text-sm md:min-h-[46px] md:px-[22px] md:text-[15px] transition-colors duration-300 ${
                   on ? "border-coral font-bold text-ink" : "border-paper/20 font-semibold text-mist hover:border-coral hover:text-paper"
                 }`}
               >
@@ -41,12 +41,12 @@ export default function GenrePicker({ intro }: { intro: ReactNode }) {
         </div>
       </div>
 
-      <div className="relative min-w-0 flex-[1_1_520px] overflow-hidden rounded-[28px] border border-coral/30 bg-panel p-8 sm:p-12">
+      <div className="relative min-w-0 flex-[1_1_520px] overflow-hidden rounded-[22px] border border-coral/30 bg-panel p-6 sm:p-12 md:rounded-[28px]">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={g.name}
             aria-hidden="true"
-            className="accent pointer-events-none absolute -top-10 right-0 text-[220px] leading-none text-coral/[0.07]"
+            className="accent pointer-events-none absolute -top-6 right-0 text-[140px] md:-top-10 md:text-[220px] leading-none text-coral/[0.07]"
             initial={reduce ? false : { opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -40 }}
@@ -66,12 +66,12 @@ export default function GenrePicker({ intro }: { intro: ReactNode }) {
             transition={{ duration: 0.35 }}
             aria-live="polite"
           >
-            <h3 className="accent mt-3.5 text-[64px] leading-none text-coral">{g.name}</h3>
-            <p className="mt-5 max-w-[440px] text-[21px] leading-relaxed">{g.moment}</p>
+            <h3 className="accent mt-3.5 text-[48px] leading-none md:text-[64px] text-coral">{g.name}</h3>
+            <p className="mt-4 max-w-[440px] text-lg leading-relaxed md:mt-5 md:text-[21px]">{g.moment}</p>
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-10 grid grid-cols-2 gap-7">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-10 md:gap-7">
           <div>
             <p className="mb-2.5 text-xs uppercase tracking-[0.2em] text-dim">Perfect for</p>
             <p className="text-base leading-relaxed text-[#dcdce8]">{g.venue}</p>

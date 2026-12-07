@@ -60,7 +60,7 @@ export default function ParticleHero({ word = "As One", density = 2, children }:
       const o = off.getContext("2d");
       if (!o) return;
       o.fontStretch = "expanded";
-      let fs = Math.min(W * 0.24, 330);
+      let fs = Math.min(W * (W < 760 ? 0.3 : 0.2), 290);
       o.font = `900 ${fs}px ${fontFamily()}`;
       const tw = o.measureText(word).width;
       if (tw > W * 0.9) {
@@ -70,7 +70,7 @@ export default function ParticleHero({ word = "As One", density = 2, children }:
       o.fillStyle = "#fff";
       o.textAlign = "center";
       o.textBaseline = "middle";
-      o.fillText(word, W / 2, W < 760 ? H * 0.28 : H * 0.34);
+      o.fillText(word, W / 2, H * 0.27);
 
       const data = o.getImageData(0, 0, off.width, off.height).data;
       const step = Math.max(2, Math.round(density));
@@ -117,8 +117,8 @@ export default function ParticleHero({ word = "As One", density = 2, children }:
     const frame = () => {
       const t = performance.now() / 1000;
       ctx.clearRect(0, 0, W, H);
-      glow(W * 0.3, H * 0.3, W * 0.45, "rgba(139,124,255,0.09)");
-      glow(W * 0.72, H * 0.42, W * 0.4, "rgba(255,90,54,0.07)");
+      glow(W * 0.3, H * 0.25, W * 0.45, "rgba(139,124,255,0.09)");
+      glow(W * 0.72, H * 0.35, W * 0.4, "rgba(255,90,54,0.07)");
 
       for (const d of dust) {
         if (!reduce) {
@@ -232,10 +232,9 @@ export default function ParticleHero({ word = "As One", density = 2, children }:
     <section
       ref={sectionRef}
       id="top"
-      className="relative h-[900px] max-h-[1000px] min-h-svh cursor-crosshair overflow-hidden"
+      className="relative h-svh min-h-[620px] max-h-[1000px] overflow-hidden md:h-[900px] md:min-h-svh md:cursor-crosshair"
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block h-full w-full" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-violet/10" />
       {children}
     </section>
   );
